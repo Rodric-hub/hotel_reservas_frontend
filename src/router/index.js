@@ -27,6 +27,12 @@ const router = createRouter({
         meta: { title: "Reservaciones", roles: ['CUSTOMER'] },
         component: () => import('@/views/BookCustomerView.vue'),
       },
+      {
+        name: 'RoomManager',
+        path: 'admin/rooms',
+        meta: { title: "Gestion de Habitaciones", roles: ['ADMIN'] },
+        component: () => import('@/views/RoomView.vue'),
+      },
       // Puedes agregar más rutas protegidas aquí
     ]
   },

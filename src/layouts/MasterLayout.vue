@@ -87,8 +87,8 @@ export default {
       {
         icon: "mdi-bed",
         title: "Habitaciones",
-        value: "rooms",
-        to: "rooms",
+        value: "admin-rooms",
+        to: "admin/rooms",
         children: []
       },
       {

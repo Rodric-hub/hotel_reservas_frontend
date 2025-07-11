@@ -94,8 +94,8 @@ export default {
       {
         icon: "mdi-account-group",
         title: "Clientes",
-        value: "customers",
-        to: "customers",
+        value: "admin-customers",
+        to: "admin/customers",
         children: []
       },
       {

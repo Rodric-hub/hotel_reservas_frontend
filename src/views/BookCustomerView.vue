@@ -72,11 +72,11 @@ const showModal = ref(false);
 const getAvailableStatuses = (currentStatus) => {
   switch (currentStatus) {
     case 'pending':
-      return ['booked', 'cancelled'];
+      return ['cancelled']; // solo puede cancelar
     case 'booked':
-      return ['cancelled'];
+      return []; // ya no puede cambiar nada
     case 'cancelled':
-      return []; // no se puede cambiar
+      return []; // ya está cancelado
     default:
       return [];
   }

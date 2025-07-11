@@ -38,6 +38,18 @@ const router = createRouter({
         path: 'admin/customers',
         meta: { title: "Gestion de Clientes", roles: ['ADMIN'] },
         component: () => import('@/views/CustomerView.vue'),
+      },
+      {
+        name: 'CustomerPayments',
+        path: 'customer/payments',
+        meta: { title: 'Pagos', roles: ['CUSTOMER'] },
+        component: () => import('@/views/PaymentView.vue'),
+      },
+     {
+        name: 'AdminPayments',
+        path: 'admin/payments',
+        meta: { title: 'Historial de Pagos', roles: ['ADMIN'] },
+        component: () => import('@/views/AdminPaymentView.vue'),
       }, 
       // Puedes agregar más rutas protegidas aquí
     ]

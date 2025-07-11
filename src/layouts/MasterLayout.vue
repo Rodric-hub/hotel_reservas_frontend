@@ -85,6 +85,13 @@ export default {
         children: []
       },
       {
+        icon: "mdi-credit-card",
+        title: "Mis Pagos",
+        value: "customer-payments",
+        to: "customer/payments",
+        children: []
+      },
+      {
         icon: "mdi-bed",
         title: "Habitaciones",
         value: "admin-rooms",
@@ -100,9 +107,9 @@ export default {
       },
       {
         icon: "mdi-credit-card",
-        title: "Pagos",
-        value: "payments",
-        to: "payments",
+        title: "Historial de Pagos",
+        value: "admin-payments",
+        to: "admin/payments",
         children: []
       }
     ]);
@@ -110,12 +117,16 @@ export default {
     const filteredItems = computed(() => {
       const role = store.state.role;
       if (role === 'ADMIN') {
-        return ItemsNavegation.value.filter(item => item.to !== 'customer/books');
+        return ItemsNavegation.value.filter(item =>
+        item.to.startsWith('admin/')
+        );
       } else if (role === 'CUSTOMER') {
-        return ItemsNavegation.value.filter(item => item.to === 'customer/books');
+        return ItemsNavegation.value.filter(item =>
+        item.to.startsWith('customer/')
+       );
       } else {
         return [];
-      }
+      }   
     });
 
     const updatePageTitle = () => {

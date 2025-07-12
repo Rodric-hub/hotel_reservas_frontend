@@ -2,7 +2,7 @@
   <div class="p-6 bg-gray-50 min-h-screen">
     <h1 class="text-3xl font-bold text-indigo-600 mb-6">📘 Mis Reservaciones</h1>
 
-    <v-btn color="indigo" @click="showModal = true">Nueva Reservación</v-btn>
+    <v-btn color="indigo" @click="showModal = true" class="mb-4">Nueva Reservación</v-btn>
     <CreateBook v-model:dialog="showModal" />
 
 

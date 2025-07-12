@@ -41,6 +41,8 @@
             v-model="cardData[book._id].cardNumber"
             class="input"
             placeholder="**** **** **** 1234"
+            maxlength="16"
+            @input="onCardNumberInput(book._id)"
           />
         </div>
         <div>
@@ -50,6 +52,8 @@
             v-model="cardData[book._id].cvv"
             class="input"
             placeholder="123"
+            maxlength="3"
+            @input="onCvvInput(book._id)"
           />
         </div>
         <div>
@@ -59,6 +63,8 @@
             v-model="cardData[book._id].expiry"
             class="input"
             placeholder="MM/YY"
+            maxlength="5"
+            @input="onExpiryInput(book._id)"
           />
         </div>
       </div>
@@ -71,9 +77,10 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
 import { getBooksByCustomer } from '@/api/BookService';
 import { createPayment } from '@/api/PaymentService';
+import { onMounted, ref } from 'vue';
+import Swal from 'sweetalert2';
 import store from '@/store';
 
 const token = store.state.token;
@@ -97,11 +104,69 @@ onMounted(async () => {
   }
 });
 
+const onCardNumberInput = (id) => {
+  const raw = cardData.value[id].cardNumber.replace(/\D/g, ''); // solo dígitos
+  cardData.value[id].cardNumber = raw.slice(0, 16); // máximo 16
+};
+
+const onCvvInput = (id) => {
+  const raw = cardData.value[id].cvv.replace(/\D/g, '');
+  cardData.value[id].cvv = raw.slice(0, 3);
+};
+
+const onExpiryInput = (id) => {
+  let raw = cardData.value[id].expiry.replace(/\D/g, '');
+
+  if (raw.length >= 3) {
+    raw = raw.slice(0, 4);
+    cardData.value[id].expiry = `${raw.slice(0, 2)}/${raw.slice(2)}`;
+  } else {
+    cardData.value[id].expiry = raw;
+  }
+};
+
 const pay = async (bookId) => {
   try {
     const { cardNumber } = cardData.value[bookId];
+
+    if (!cardNumber || cardNumber.length < 16) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Número de tarjeta inválido. Debe tener 16 dígitos.',
+        confirmButtonText: 'Aceptar'
+      });
+      return;
+    }
+    
+    if (!cardData.value[bookId].cvv || cardData.value[bookId].cvv.length < 3) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'CVV inválido. Debe tener 3 dígitos.',
+        confirmButtonText: 'Aceptar'
+      });
+      return;
+    }
+
+    if (!cardData.value[bookId].expiry || cardData.value[bookId].expiry.length < 5) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Fecha de expiración inválida. Formato MM/YY.',
+        confirmButtonText: 'Aceptar'
+      });
+      return;
+    }
+
     await createPayment(token, { bookId, cardNumber });
-    alert('Pago realizado con éxito');
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Pago realizado',
+      text: 'Tu reservación ha sido pagada exitosamente.',
+      confirmButtonText: 'Aceptar'
+    });
     location.reload();
   } catch (error) {
     console.error('Error al realizar pago:', error);

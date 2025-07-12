@@ -107,7 +107,7 @@ export default {
   },
   data: () => ({
     visible: false,
-    LogoHotel: require('@/assets/login/logo-hotel.png'),
+    LogoHotel: require('@/assets/login/logo-fondo.jpeg'),
   })
 }
 </script>
@@ -136,7 +136,7 @@ export default {
   flex: 1;
   background-color: rgba(72, 128, 150, 0.418);
   transition: 1s;
-  background-image: url('../assets/login/fondo_login.jpg');
+  background-image: url('../assets/login/fondo_login.jpeg');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -149,7 +149,7 @@ export default {
   width: 100vw;
   height: 100vh;
   top: 0;
-  background: rgba(38, 116, 212, 0.6);
+  /* background: rgba(38, 116, 212, 0.6); */
 }
 
 .header>h2 {

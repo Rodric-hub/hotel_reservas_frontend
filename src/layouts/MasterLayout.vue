@@ -1,8 +1,8 @@
 <template>
-    <v-card>
-        <v-layout>
+<v-card class="h-screen">
+  <v-layout class="h-full">
             <v-navigation-drawer v-model="drawer" :rail="rail" permanent @click="rail = false" :color="selectedColor"
-                class="border-2 border-sky-800 flex flex-col h-full relative">
+                class="border-2 border-sky-800 flex flex-col h-screen relative">
                 <div class="p-2 py-8 flex items-center justify-center">
                     <img :src="selectedLogo" class="{'rounded-md w-[13rem] logo': true, 'bg-white p-2 rounded-md': !isPNG}" />
                 </div>
@@ -10,13 +10,13 @@
                 <div class="flex-1 overflow-y-auto mb-10 pb-10">
                     <SidebarLayout :itemsNavegation="filteredItems" :rail="rail" />
                 </div>
+
                 <div class="absolute bottom-0 w-full">
                     <HeaderLayout :rail="rail" :avatarPath="avatarPath" @action-rail="rail = !rail" />
-
                 </div>
             </v-navigation-drawer>
 
-            <v-main class="min-h-screen bg-slate-100 block overflow-y-auto">
+            <v-main class="flex-grow bg-slate-100 overflow-y-auto">
                 <v-app-bar v-if="isMobile" :color="$store.state.color" density="compact">
                     <v-app-bar-nav-icon @click="toggleDrawer"></v-app-bar-nav-icon>
                     <v-toolbar-title>{{ pageTitle }}</v-toolbar-title>

@@ -9,7 +9,8 @@ export default createStore({
     role: "",
     username: "",
     color: "#3f51b5",
-    logo: require('@/assets/login/logo-hotel.png')
+    // logo: require('@/assets/login/logo-hotel.png')
+    logo: require('@/assets/login/logo-fondo.jpeg')
   },
   getters: {
     isAuthenticated: state => state.isAuthenticated,

@@ -73,7 +73,7 @@ export default {
           const role = response.data.user.role;
 
           if (role === 'ADMIN') {
-            router.push({ path: '/dashboard' });
+            router.push({ path: '/admin/dashboard' });
           } else if (role === 'CUSTOMER') {
             router.push({ path: '/customer/books' });
           }

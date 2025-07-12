@@ -11,9 +11,9 @@ const router = createRouter({
     children: [
       {
         name: 'DashboardView',
-        path: 'dashboard',
+        path: 'admin/dashboard',
         meta: { title: "Dashboard", roles: ['ADMIN'] },
-        component: () => import('@/views/DashboardView.vue'),
+        component: () => import('@/views/AdminDashboardView.vue'),
       },
       {
         name: 'BookAdminView',

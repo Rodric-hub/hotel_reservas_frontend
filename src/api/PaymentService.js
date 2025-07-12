@@ -16,8 +16,8 @@ export function getPayments(token) {
   });
 }
 
-export function refundPayment(token, id) {
-  return axiosInstance.post(`/payment/${id}/refund`, {}, {
+export function getCustomerPayments(token) {
+  return axiosInstance.get('/payment/customer', {
     headers: {
       Authorization: `Bearer ${token}`
     }

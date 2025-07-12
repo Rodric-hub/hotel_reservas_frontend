@@ -15,13 +15,13 @@
         <div>
           <h2 class="text-lg font-semibold text-indigo-700">
             {{ index + 1 }}. Cliente: {{ payment.bookId?.customerId?.name }} {{ payment.bookId?.customerId?.lastName }}
-        </h2>
+          </h2>
           <p class="text-sm text-gray-600">
             Monto: S/. {{ payment.amount }} | Fecha: {{ formatDate(payment.createdAt) }}
           </p>
-          <p class="text-sm text-gray-600">Tarjeta: **** **** **** {{ payment.cardLast4 }}</p>
+          <p class="text-sm text-gray-600">Tarjeta: **** **** **** {{ payment.cardLastDigits }}</p>
         </div>
-        <div class="flex flex-col items-end gap-2">
+        <div class="flex items-center">
           <span
             class="text-xs px-2 py-1 rounded-full font-medium"
             :class="{
@@ -32,15 +32,6 @@
           >
             {{ payment.status }}
           </span>
-          <v-btn
-            color="red"
-            variant="outlined"
-            size="small"
-            @click="refund(payment._id)"
-            :disabled="payment.status === 'refunded'"
-          >
-            Reembolsar
-          </v-btn>
         </div>
       </div>
     </div>
@@ -49,7 +40,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import { getPayments, refundPayment } from '@/api/PaymentService';
+import { getPayments } from '@/api/PaymentService';
 import store from '@/store';
 import Swal from 'sweetalert2';
 
@@ -70,26 +61,4 @@ onMounted(async () => {
     Swal.fire('Error', 'No se pudo obtener el historial de pagos', 'error');
   }
 });
-
-const refund = async (id) => {
-  const confirm = await Swal.fire({
-    title: '¿Reembolsar este pago?',
-    text: 'Esta acción no se puede deshacer.',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, reembolsar',
-    cancelButtonText: 'Cancelar'
-  });
-
-  if (confirm.isConfirmed) {
-    try {
-      await refundPayment(token, id);
-      Swal.fire('Éxito', 'El pago fue reembolsado correctamente', 'success');
-      location.reload();
-    } catch (error) {
-      console.error('Error al reembolsar:', error);
-      Swal.fire('Error', 'Hubo un problema al reembolsar el pago', 'error');
-    }
-  }
-};
 </script>

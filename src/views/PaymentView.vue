@@ -2,6 +2,7 @@
   <div class="p-6 bg-gray-50 min-h-screen">
     <h1 class="text-3xl font-bold text-indigo-600 mb-6">💳 Mis Pagos</h1>
 
+    <!-- Reservaciones pendientes de pago -->
     <div v-if="bookings.length === 0" class="text-gray-600 italic">
       No tienes reservaciones pendientes de pago.
     </div>

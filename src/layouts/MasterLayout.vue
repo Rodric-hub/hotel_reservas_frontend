@@ -16,7 +16,7 @@
                 </div>
             </v-navigation-drawer>
 
-            <v-main class="h-screen bg-slate-100 block">
+            <v-main class="min-h-screen bg-slate-100 block overflow-y-auto">
                 <v-app-bar v-if="isMobile" :color="$store.state.color" density="compact">
                     <v-app-bar-nav-icon @click="toggleDrawer"></v-app-bar-nav-icon>
                     <v-toolbar-title>{{ pageTitle }}</v-toolbar-title>
@@ -66,68 +66,68 @@ export default {
       {
         icon: "mdi-view-dashboard",
         title: "Dashboard",
-        value: "dashboard",
-        to: "",
+        value: "admin-dashboard",
+        to: "/admin/dashboard",
         children: []
       },
       {
         icon: "mdi-book-open-page-variant",
         title: "Reservaciones (Admin)",
         value: "admin-books",
-        to: "admin/books",
+        to: "/admin/books",
         children: []
       },
       {
         icon: "mdi-calendar",
         title: "Mis Reservaciones",
         value: "customer-books",
-        to: "customer/books",
+        to: "/customer/books",
         children: []
       },
       {
         icon: "mdi-credit-card",
         title: "Mis Pagos",
         value: "customer-payments",
-        to: "customer/payments",
+        to: "/customer/payments",
         children: []
       },
       {
         icon: "mdi-bed",
         title: "Habitaciones",
         value: "admin-rooms",
-        to: "admin/rooms",
+        to: "/admin/rooms",
         children: []
       },
       {
         icon: "mdi-account-group",
         title: "Clientes",
         value: "admin-customers",
-        to: "admin/customers",
+        to: "/admin/customers",
         children: []
       },
       {
         icon: "mdi-credit-card",
         title: "Historial de Pagos",
         value: "admin-payments",
-        to: "admin/payments",
+        to: "/admin/payments",
         children: []
       }
     ]);
 
     const filteredItems = computed(() => {
-      const role = store.state.role;
-      if (role === 'ADMIN') {
-        return ItemsNavegation.value.filter(item =>
-        item.to.startsWith('admin/')
-        );
-      } else if (role === 'CUSTOMER') {
-        return ItemsNavegation.value.filter(item =>
-        item.to.startsWith('customer/')
-       );
-      } else {
-        return [];
-      }   
-    });
+    const role = store.state.role;
+    if (role === 'ADMIN') {
+      return ItemsNavegation.value.filter(item =>
+      item.to.startsWith('/admin/')
+    );
+    } else if (role === 'CUSTOMER') {
+      return ItemsNavegation.value.filter(item =>
+      item.to.startsWith('/customer/')
+    );
+    } else {
+      return [];
+    }   
+  });
 
     const updatePageTitle = () => {
       const currentRoute = route.path.split('/').pop();
